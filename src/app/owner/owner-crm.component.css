@@ -243,7 +243,7 @@
 .crm-table-head,
 .crm-table-row {
   display: grid;
-  grid-template-columns: 1.1fr 1fr 1fr 0.8fr;
+  grid-template-columns: 1.05fr 1fr 0.9fr 0.9fr 0.7fr 0.7fr;
   gap: 0.75rem;
   padding: 0.85rem 0.2rem;
   align-items: center;
@@ -261,6 +261,29 @@
 .crm-table-row {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   color: #ececec;
+}
+
+.crm-money {
+  font-family: "Oswald", sans-serif;
+  letter-spacing: 0.04em;
+  color: #fff;
+  font-weight: 600;
+}
+
+.crm-bar-meta .crm-money {
+  color: #ff6b7d;
+}
+
+.crm-month-col em {
+  display: block;
+  margin-top: 0.15rem;
+  font-style: normal;
+  color: #8f8f8f;
+  font-size: 0.7rem;
+}
+
+.crm-kpi strong {
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
 }
 
 .crm-table-row .up {
@@ -319,10 +342,12 @@
     grid-template-columns: 1fr 1fr;
   }
 
-  .crm-table-head span:nth-child(3),
   .crm-table-head span:nth-child(4),
-  .crm-table-row span:nth-child(3),
-  .crm-table-row span:nth-child(4) {
+  .crm-table-head span:nth-child(5),
+  .crm-table-head span:nth-child(6),
+  .crm-table-row span:nth-child(4),
+  .crm-table-row span:nth-child(5),
+  .crm-table-row span:nth-child(6) {
     display: none;
   }
 }

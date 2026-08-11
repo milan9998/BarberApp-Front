@@ -1,0 +1,380 @@
+.sched-page {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.1rem;
+  padding-bottom: 2rem;
+}
+
+.sched-hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: end;
+  padding: 1.2rem 0 0.2rem;
+}
+
+.sched-kicker {
+  margin: 0 0 0.35rem;
+  font-family: "Oswald", sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #c8102e;
+  font-size: 0.75rem;
+}
+
+.sched-hero h1 {
+  margin: 0;
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sched-sub {
+  margin: 0.45rem 0 0;
+  color: #9a9a9a;
+  max-width: 40rem;
+  line-height: 1.5;
+}
+
+.sched-stat {
+  min-width: 120px;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(200, 16, 46, 0.35);
+  background: rgba(200, 16, 46, 0.1);
+  display: grid;
+  gap: 0.25rem;
+  text-align: right;
+}
+
+.sched-stat span {
+  font-family: "Oswald", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c9c9c9;
+}
+
+.sched-stat strong {
+  font-family: "Oswald", sans-serif;
+  font-size: 2rem;
+  color: #fff;
+}
+
+.sched-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.sched-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.sched-btn {
+  font-family: "Oswald", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f2f2f2;
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+}
+
+.sched-btn:hover {
+  border-color: rgba(200, 16, 46, 0.55);
+  background: rgba(200, 16, 46, 0.12);
+}
+
+.sched-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.sched-btn-ghost {
+  background: transparent;
+}
+
+.sched-btn-danger {
+  border-color: rgba(200, 16, 46, 0.7);
+  background: #c8102e;
+  color: #fff;
+  width: 100%;
+  padding: 0.85rem 1rem;
+}
+
+.sched-range {
+  margin: 0;
+  font-family: "Oswald", sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #c9c9c9;
+  font-size: 0.9rem;
+}
+
+.sched-status {
+  margin: 0;
+  color: #b0b0b0;
+}
+
+.cal {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(140px, 1fr));
+  gap: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background:
+    radial-gradient(circle at top left, rgba(200, 16, 46, 0.1), transparent 40%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.22));
+  overflow-x: auto;
+  min-height: 560px;
+}
+
+.cal-day {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  min-width: 140px;
+}
+
+.cal-day:last-child {
+  border-right: 0;
+}
+
+.cal-day-today {
+  background: rgba(200, 16, 46, 0.08);
+}
+
+.cal-day-head {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.75rem 0.65rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: sticky;
+  top: 0;
+  background: rgba(12, 12, 12, 0.92);
+  z-index: 1;
+}
+
+.cal-weekday {
+  font-family: "Oswald", sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9a9a9a;
+}
+
+.cal-day-head strong {
+  font-family: "Oswald", sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: #f2f2f2;
+}
+
+.cal-day-today .cal-day-head strong {
+  color: #ff4d63;
+}
+
+.cal-day-head em {
+  font-style: normal;
+  color: #7f7f7f;
+  font-size: 0.72rem;
+}
+
+.cal-day-body {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  padding: 0.55rem 0.4rem 0.8rem;
+  max-height: 68vh;
+  overflow-y: auto;
+}
+
+.cal-empty {
+  margin: 1rem 0 0;
+  text-align: center;
+  color: #555;
+  font-size: 1.1rem;
+}
+
+.cal-event {
+  display: grid;
+  gap: 0.12rem;
+  padding: 0.45rem 0.5rem;
+  border: 1px solid rgba(200, 16, 46, 0.5);
+  background: linear-gradient(160deg, rgba(200, 16, 46, 0.92), rgba(110, 8, 20, 0.96));
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+}
+
+.cal-event:hover,
+.cal-event-selected {
+  filter: brightness(1.08);
+  border-color: #ff6b7d;
+}
+
+.cal-event-past {
+  background: linear-gradient(160deg, rgba(68, 68, 68, 0.95), rgba(32, 32, 32, 0.98));
+  border-color: rgba(255, 255, 255, 0.16);
+  opacity: 0.8;
+}
+
+.cal-event-time {
+  font-family: "Oswald", sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+.cal-event-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.cal-event-svc {
+  font-size: 0.68rem;
+  opacity: 0.88;
+  line-height: 1.2;
+}
+
+.detail-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 40;
+}
+
+.detail-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(400px, 100vw);
+  height: 100vh;
+  z-index: 50;
+  background: #121212;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1.4rem 1.2rem 1.6rem;
+  display: grid;
+  align-content: start;
+  gap: 1.2rem;
+  box-shadow: -20px 0 50px rgba(0, 0, 0, 0.45);
+}
+
+.detail-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  align-items: start;
+}
+
+.detail-head h2 {
+  margin: 0;
+  font-family: "Oswald", sans-serif;
+  font-size: 1.55rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.detail-meta {
+  margin: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.detail-meta div {
+  display: grid;
+  gap: 0.2rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.detail-meta dt {
+  font-family: "Oswald", sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8f8f8f;
+}
+
+.detail-meta dd {
+  margin: 0;
+  color: #f0f0f0;
+  font-size: 0.98rem;
+  word-break: break-word;
+}
+
+.detail-pill {
+  display: inline-block;
+  font-family: "Oswald", sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #c8102e;
+  border: 1px solid rgba(200, 16, 46, 0.45);
+  padding: 0.3rem 0.5rem;
+}
+
+.detail-pill-past {
+  color: #b0b0b0;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.detail-msg-err {
+  margin: 0;
+  color: #ff8a8a;
+  font-size: 0.9rem;
+}
+
+.detail-actions {
+  margin-top: 0.4rem;
+}
+
+@media (max-width: 900px) {
+  .sched-hero {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .cal {
+    grid-template-columns: 1fr;
+    overflow-x: hidden;
+    min-height: 0;
+  }
+
+  .cal-day {
+    min-width: 0;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .cal-day:last-child {
+    border-bottom: 0;
+  }
+
+  .cal-day-head {
+    position: static;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    gap: 0.55rem;
+  }
+
+  .cal-day-body {
+    max-height: none;
+    overflow-y: visible;
+    padding: 0.65rem 0.55rem 1rem;
+  }
+
+  .cal-empty {
+    margin: 0.35rem 0;
+    text-align: left;
+    font-size: 0.9rem;
+  }
+}

@@ -69,12 +69,18 @@ export class LoginComponent implements OnInit {
         if (ownerCompany) {
           this.authService.setOwnerCompanyId(String(ownerCompany));
         }
+        const barberId = response?.barberId ?? response?.BarberId;
+        if (barberId) {
+          this.authService.setBarberId(String(barberId));
+        }
         this.router.navigate(
           role === 'Admin'
             ? ['/admin']
             : role === 'CompanyOwner' && ownerCompany
               ? ['/owner/crm', ownerCompany]
-              : ['/home']
+              : role === 'Barber'
+                ? ['/barber/schedule']
+                : ['/home']
         );
       },
       error: (error: HttpErrorResponse) => {

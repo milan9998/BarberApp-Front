@@ -10,6 +10,7 @@ export class AuthService {
     private authUrl = `${API_BASE_URL}/auth`;
     private roleKey = 'user_role';
     private owner_company_id = 'owner_company_id';
+    private barber_id = 'barber_id';
     private loggedIn = new BehaviorSubject<boolean>(this.checkStorage())
     isLoggedin$ =this.loggedIn.asObservable()
 
@@ -29,7 +30,6 @@ export class AuthService {
                     return;
                 }
                 localStorage.setItem(this.roleKey, role);
-                // Persist company id BEFORE emitting logged-in so sidebar sees owner links immediately.
                 const companyId =
                     response.companyIds?.[0] ??
                     response.CompanyIds?.[0] ??
@@ -37,6 +37,10 @@ export class AuthService {
                     response.CompanyId;
                 if (companyId) {
                     this.setOwnerCompanyId(String(companyId));
+                }
+                const barberId = response.barberId ?? response.BarberId;
+                if (barberId) {
+                    this.setBarberId(String(barberId));
                 }
                 this.loggedIn.next(true);
             })
@@ -88,6 +92,17 @@ export class AuthService {
     }
     getOwnerCompanyId(): string | null {
        return localStorage.getItem(this.owner_company_id);
+    }
+
+    setBarberId(barberId: any) {
+        if (barberId == null || barberId === '') {
+            return;
+        }
+        localStorage.setItem(this.barber_id, String(barberId));
+    }
+
+    getBarberId(): string | null {
+        return localStorage.getItem(this.barber_id);
     }
 
     isLoggedIn(): boolean {

@@ -1,4 +1,4 @@
-import { CommonModule } from '@angular/common';
+import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { forkJoin, of } from 'rxjs';
@@ -16,26 +16,39 @@ interface BarberStat {
   total: number;
   upcoming: number;
   completed: number;
+  revenue: number;
+  expectedRevenue: number;
 }
 
 interface MonthStat {
   year: number;
   month: number;
   count: number;
+  revenue: number;
 }
 
 interface RecentBooking {
   appointmentId: string;
   barberId: string;
   barberName: string;
+  clientName?: string;
   time: string | Date;
   haircutName: string;
+  price?: number;
   isUpcoming: boolean;
 }
 
+const SERVICE_PRICES: Record<string, number> = {
+  'Heritage Cut': 42,
+  'Hot Towel Shave': 38,
+  'Beard Sculpture': 32,
+  'Executive Grooming': 55,
+  'Signature Finish': 48
+};
+
 @Component({
   selector: 'app-owner-crm',
-  imports: [CommonModule, RouterLink, TranslatePipe],
+  imports: [CommonModule, RouterLink, TranslatePipe, CurrencyPipe, DatePipe],
   templateUrl: './owner-crm.component.html',
   styleUrl: './owner-crm.component.css'
 })
@@ -48,12 +61,14 @@ export class OwnerCrmComponent implements OnInit {
   totalAppointments = 0;
   upcomingAppointments = 0;
   completedAppointments = 0;
+  totalRevenue = 0;
+  expectedRevenue = 0;
   barberCount = 0;
   perBarber: BarberStat[] = [];
   byMonth: MonthStat[] = [];
   recent: RecentBooking[] = [];
-  maxBarberTotal = 1;
-  maxMonthCount = 1;
+  maxBarberRevenue = 1;
+  maxMonthRevenue = 1;
 
   constructor(
     private route: ActivatedRoute,
@@ -103,16 +118,32 @@ export class OwnerCrmComponent implements OnInit {
     return `${Math.max(8, Math.round((value / max) * 100))}%`;
   }
 
+  private priceOf(name: string | undefined): number {
+    if (!name) {
+      return 40;
+    }
+    return SERVICE_PRICES[name] ?? 40;
+  }
+
   private applyCrm(data: any): void {
     this.totalAppointments = data?.totalAppointments || 0;
     this.upcomingAppointments = data?.upcomingAppointments || 0;
     this.completedAppointments = data?.completedAppointments || 0;
+    this.totalRevenue = Number(data?.totalRevenue || 0);
+    this.expectedRevenue = Number(data?.expectedRevenue || 0);
     this.barberCount = data?.barberCount || 0;
-    this.perBarber = data?.perBarber || [];
-    this.byMonth = data?.byMonth || [];
+    this.perBarber = (data?.perBarber || []).map((b: any) => ({
+      ...b,
+      revenue: Number(b.revenue || 0),
+      expectedRevenue: Number(b.expectedRevenue || 0)
+    }));
+    this.byMonth = (data?.byMonth || []).map((m: any) => ({
+      ...m,
+      revenue: Number(m.revenue || 0)
+    }));
     this.recent = data?.recent || [];
-    this.maxBarberTotal = Math.max(1, ...this.perBarber.map((b) => b.total));
-    this.maxMonthCount = Math.max(1, ...this.byMonth.map((m) => m.count));
+    this.maxBarberRevenue = Math.max(1, ...this.perBarber.map((b) => b.revenue));
+    this.maxMonthRevenue = Math.max(1, ...this.byMonth.map((m) => m.revenue));
     this.isLoading = false;
     this.loadError = false;
   }
@@ -126,6 +157,8 @@ export class OwnerCrmComponent implements OnInit {
             totalAppointments: 0,
             upcomingAppointments: 0,
             completedAppointments: 0,
+            totalRevenue: 0,
+            expectedRevenue: 0,
             barberCount: 0,
             perBarber: [],
             byMonth: this.emptyMonths(),
@@ -145,10 +178,38 @@ export class OwnerCrmComponent implements OnInit {
         forkJoin(requests).subscribe((results) => {
           const perBarber: BarberStat[] = [];
           const recent: RecentBooking[] = [];
-          const allTimes: Date[] = [];
+          const all: { time: Date; price: number; isUpcoming: boolean }[] = [];
 
           results.forEach(({ barber, appts }) => {
-            const upcoming = appts.filter((a) => new Date(a.time).getTime() >= now).length;
+            let revenue = 0;
+            let expected = 0;
+            let upcoming = 0;
+            let completed = 0;
+
+            appts.forEach((a: any) => {
+              const t = new Date(a.time);
+              const price = this.priceOf(a.haircutName);
+              const isUpcoming = t.getTime() >= now;
+              if (isUpcoming) {
+                upcoming++;
+                expected += price;
+              } else {
+                completed++;
+                revenue += price;
+              }
+              all.push({ time: t, price, isUpcoming });
+              recent.push({
+                appointmentId: a.appointmentId,
+                barberId: barber.barberId,
+                barberName: barber.barberName,
+                clientName: `${a.firstName || ''} ${a.lastName || ''}`.trim(),
+                time: a.time,
+                haircutName: a.haircutName,
+                price,
+                isUpcoming
+              });
+            });
+
             perBarber.push({
               barberId: barber.barberId,
               barberName: barber.barberName,
@@ -156,35 +217,34 @@ export class OwnerCrmComponent implements OnInit {
               phoneNumber: barber.phoneNumber,
               total: appts.length,
               upcoming,
-              completed: appts.length - upcoming
-            });
-
-            appts.forEach((a: any) => {
-              const t = new Date(a.time);
-              allTimes.push(t);
-              recent.push({
-                appointmentId: a.appointmentId,
-                barberId: barber.barberId,
-                barberName: barber.barberName,
-                time: a.time,
-                haircutName: a.haircutName,
-                isUpcoming: t.getTime() >= now
-              });
+              completed,
+              revenue,
+              expectedRevenue: expected
             });
           });
 
           recent.sort((a, b) => new Date(b.time).getTime() - new Date(a.time).getTime());
           const byMonth = this.emptyMonths().map((m) => ({
             ...m,
-            count: allTimes.filter((t) => t.getFullYear() === m.year && t.getMonth() + 1 === m.month).length
+            count: all.filter((x) => x.time.getFullYear() === m.year && x.time.getMonth() + 1 === m.month).length,
+            revenue: all
+              .filter(
+                (x) =>
+                  !x.isUpcoming &&
+                  x.time.getFullYear() === m.year &&
+                  x.time.getMonth() + 1 === m.month
+              )
+              .reduce((sum, x) => sum + x.price, 0)
           }));
 
           this.applyCrm({
-            totalAppointments: allTimes.length,
-            upcomingAppointments: recent.filter((r) => r.isUpcoming).length,
-            completedAppointments: recent.filter((r) => !r.isUpcoming).length,
+            totalAppointments: all.length,
+            upcomingAppointments: all.filter((x) => x.isUpcoming).length,
+            completedAppointments: all.filter((x) => !x.isUpcoming).length,
+            totalRevenue: all.filter((x) => !x.isUpcoming).reduce((s, x) => s + x.price, 0),
+            expectedRevenue: all.filter((x) => x.isUpcoming).reduce((s, x) => s + x.price, 0),
             barberCount: list.length,
-            perBarber: perBarber.sort((a, b) => b.total - a.total),
+            perBarber: perBarber.sort((a, b) => b.revenue - a.revenue),
             byMonth,
             recent: recent.slice(0, 25)
           });
@@ -202,7 +262,7 @@ export class OwnerCrmComponent implements OnInit {
     const start = new Date(now.getFullYear(), now.getMonth() - 5, 1);
     return Array.from({ length: 6 }, (_, i) => {
       const d = new Date(start.getFullYear(), start.getMonth() + i, 1);
-      return { year: d.getFullYear(), month: d.getMonth() + 1, count: 0 };
+      return { year: d.getFullYear(), month: d.getMonth() + 1, count: 0, revenue: 0 };
     });
   }
 }

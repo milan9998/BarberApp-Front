@@ -65,6 +65,12 @@ export class BarberService {
     return this.http.get<any[]>(`${this.scheduleUrl}/GetAllUsedAppointments?barberId=${barberId}`);
   }
 
+  deleteAppointment(appointmentId: string): Observable<any> {
+    return this.http.delete<any>(
+      `${this.scheduleUrl}/DeleteAppointment?AppointmentId=${encodeURIComponent(appointmentId)}`
+    );
+  }
+
 }
 
 

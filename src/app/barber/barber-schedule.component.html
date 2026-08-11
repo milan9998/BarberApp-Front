@@ -1,0 +1,116 @@
+<section class="sched-page">
+  <header class="sched-hero">
+    <div>
+      <p class="sched-kicker">{{ 'barberSched.kicker' | t }}</p>
+      <h1>{{ 'barberSched.title' | t }}</h1>
+      <p class="sched-sub">{{ 'barberSched.subtitle' | t }}</p>
+    </div>
+    <div class="sched-stat" *ngIf="!isLoading && !loadError">
+      <span>{{ 'barberSched.upcoming' | t }}</span>
+      <strong>{{ weekCount }}</strong>
+    </div>
+  </header>
+
+  <div class="sched-toolbar" *ngIf="!isLoading && !loadError">
+    <div class="sched-nav">
+      <button type="button" class="sched-btn" (click)="prevWeek()">{{ 'barberSched.prev' | t }}</button>
+      <button type="button" class="sched-btn sched-btn-ghost" (click)="goToday()">{{ 'barberSched.today' | t }}</button>
+      <button type="button" class="sched-btn" (click)="nextWeek()">{{ 'barberSched.next' | t }}</button>
+    </div>
+    <p class="sched-range">{{ weekLabel }}</p>
+  </div>
+
+  <p class="sched-status" *ngIf="isLoading">{{ 'barberSched.loading' | t }}</p>
+  <p class="sched-status" *ngIf="!isLoading && loadError">{{ 'barberSched.loadFailed' | t }}</p>
+
+  <div class="cal" *ngIf="!isLoading && !loadError">
+    <div
+      class="cal-day"
+      *ngFor="let day of days"
+      [class.cal-day-today]="day.isToday"
+    >
+      <header class="cal-day-head">
+        <span class="cal-weekday">{{ day.weekday }}</span>
+        <strong>{{ day.dayNum }}</strong>
+        <em>{{ day.appointments.length }} {{ 'barberSched.slots' | t }}</em>
+      </header>
+
+      <div class="cal-day-body">
+        <p class="cal-empty" *ngIf="!day.appointments.length">—</p>
+
+        <button
+          type="button"
+          class="cal-event"
+          *ngFor="let row of day.appointments"
+          [class.cal-event-past]="!row.isUpcoming"
+          [class.cal-event-selected]="selected?.appointmentId === row.appointmentId"
+          (click)="openAppointment(row, $event)"
+        >
+          <span class="cal-event-time">{{ row.time | date: 'HH:mm' }}</span>
+          <span class="cal-event-name">{{ row.firstName }} {{ row.lastName }}</span>
+          <span class="cal-event-svc">{{ row.haircutName }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <p class="sched-status" *ngIf="!isLoading && !loadError && weekCount === 0">
+    {{ 'barberSched.empty' | t }}
+  </p>
+</section>
+
+<div class="detail-backdrop" *ngIf="selected" (click)="closeDetail()"></div>
+
+<aside class="detail-panel" *ngIf="selected" role="dialog" aria-modal="true">
+  <header class="detail-head">
+    <div>
+      <p class="sched-kicker">{{ 'barberSched.detailTitle' | t }}</p>
+      <h2>{{ selected.firstName }} {{ selected.lastName }}</h2>
+    </div>
+    <button type="button" class="sched-btn sched-btn-ghost" (click)="closeDetail()">
+      {{ 'barberSched.close' | t }}
+    </button>
+  </header>
+
+  <dl class="detail-meta">
+    <div>
+      <dt>{{ 'barberSched.when' | t }}</dt>
+      <dd>{{ selected.time | date: 'EEEE, dd.MM.yyyy · HH:mm' }}</dd>
+    </div>
+    <div>
+      <dt>{{ 'barberSched.service' | t }}</dt>
+      <dd>{{ selected.haircutName }}</dd>
+    </div>
+    <div *ngIf="selected.phoneNumber">
+      <dt>{{ 'barberSched.phone' | t }}</dt>
+      <dd>{{ selected.phoneNumber }}</dd>
+    </div>
+    <div *ngIf="selected.email">
+      <dt>{{ 'barberSched.email' | t }}</dt>
+      <dd>{{ selected.email }}</dd>
+    </div>
+    <div>
+      <dt>Status</dt>
+      <dd>
+        <span class="detail-pill" [class.detail-pill-past]="!selected.isUpcoming">
+          {{ (selected.isUpcoming ? 'barberSched.now' : 'barberSched.past') | t }}
+        </span>
+      </dd>
+    </div>
+  </dl>
+
+  <p class="detail-msg detail-msg-err" *ngIf="actionError">
+    {{ 'barberSched.cancelFail' | t }}
+  </p>
+
+  <footer class="detail-actions" *ngIf="selected.isUpcoming">
+    <button
+      type="button"
+      class="sched-btn sched-btn-danger"
+      (click)="cancelSelected()"
+      [disabled]="cancelling"
+    >
+      {{ (cancelling ? 'barberSched.cancelling' : 'barberSched.cancel') | t }}
+    </button>
+  </footer>
+</aside>

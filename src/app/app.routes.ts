@@ -16,6 +16,7 @@ import { VerifyEmailComponent } from './auth/verify-email/verify-email.component
 import { PlatformServicesComponent } from './pages/platform-services/platform-services.component';
 import { AdminPanelComponent } from './admin/admin-panel.component';
 import { OwnerCrmComponent } from './owner/owner-crm.component';
+import { BarberScheduleComponent } from './barber/barber-schedule.component';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -25,6 +26,7 @@ export const routes: Routes = [
     { path: 'services', component: PlatformServicesComponent },
     { path: 'admin', component: AdminPanelComponent, canActivate: [AdminGuard] },
     { path: 'owner/crm/:companyId', component: OwnerCrmComponent, canActivate: [OwnerGuard] },
+    { path: 'barber/schedule', component: BarberScheduleComponent },
     { path: 'companies', component: CompaniesComponent },
     { path: 'companies/:id', component: CompanyBarbersComponent },
     { path: 'create-company', component: CreateCompanyComponent, canActivate: [AdminGuard] },

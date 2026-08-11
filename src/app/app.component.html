@@ -165,7 +165,7 @@
         <p *ngIf="!ownerCompanyId" class="staff-hint">{{ 'sidebar.reloginHint' | t }}</p>
       </ng-container>
 
-      <a *ngIf="isBarber" routerLink="/companies" routerLinkActive="active">{{ 'sidebar.schedule' | t }}</a>
+      <a *ngIf="isBarber" routerLink="/barber/schedule" routerLinkActive="active">{{ 'sidebar.schedule' | t }}</a>
       <a routerLink="/companies" routerLinkActive="active">{{ 'nav.companies' | t }}</a>
       <a routerLink="/home" routerLinkActive="active">{{ 'nav.home' | t }}</a>
     </nav>

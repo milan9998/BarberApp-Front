@@ -18,29 +18,29 @@
 
   <ng-container *ngIf="!isLoading && !loadError">
     <div class="crm-kpis">
-      <article class="crm-kpi">
-        <span>{{ 'crm.kpiTotal' | t }}</span>
-        <strong>{{ totalAppointments }}</strong>
-      </article>
       <article class="crm-kpi accent">
-        <span>{{ 'crm.kpiUpcoming' | t }}</span>
-        <strong>{{ upcomingAppointments }}</strong>
+        <span>{{ 'crm.kpiRevenue' | t }}</span>
+        <strong>{{ totalRevenue | currency: 'USD':'symbol':'1.0-0' }}</strong>
+      </article>
+      <article class="crm-kpi">
+        <span>{{ 'crm.kpiPipeline' | t }}</span>
+        <strong>{{ expectedRevenue | currency: 'USD':'symbol':'1.0-0' }}</strong>
       </article>
       <article class="crm-kpi">
         <span>{{ 'crm.kpiDone' | t }}</span>
         <strong>{{ completedAppointments }}</strong>
       </article>
       <article class="crm-kpi">
-        <span>{{ 'crm.kpiBarbers' | t }}</span>
-        <strong>{{ barberCount }}</strong>
+        <span>{{ 'crm.kpiUpcoming' | t }}</span>
+        <strong>{{ upcomingAppointments }}</strong>
       </article>
     </div>
 
     <div class="crm-grid">
       <section class="crm-panel">
         <header>
-          <h2>{{ 'crm.byBarber' | t }}</h2>
-          <p>{{ 'crm.byBarberHint' | t }}</p>
+          <h2>{{ 'crm.byBarberMoney' | t }}</h2>
+          <p>{{ 'crm.byBarberMoneyHint' | t }}</p>
         </header>
 
         <p class="crm-empty" *ngIf="!perBarber.length">{{ 'crm.noBarbers' | t }}</p>
@@ -49,18 +49,18 @@
           <li *ngFor="let barber of perBarber; let i = index">
             <div class="crm-bar-meta">
               <strong>{{ barber.barberName }}</strong>
-              <span>{{ barber.total }} {{ 'crm.bookings' | t }}</span>
+              <span class="crm-money">{{ barber.revenue | currency: 'USD':'symbol':'1.0-0' }}</span>
             </div>
             <div class="crm-bar-track">
               <div
                 class="crm-bar-fill"
-                [style.width]="barWidth(barber.total, maxBarberTotal)"
+                [style.width]="barWidth(barber.revenue, maxBarberRevenue)"
                 [style.animationDelay]="i * 80 + 'ms'"
               ></div>
             </div>
             <div class="crm-bar-split">
-              <em>{{ barber.upcoming }} {{ 'crm.upcomingShort' | t }}</em>
-              <em>{{ barber.completed }} {{ 'crm.doneShort' | t }}</em>
+              <em>{{ barber.completed }} {{ 'crm.doneShort' | t }} · {{ barber.total }} {{ 'crm.bookings' | t }}</em>
+              <em>{{ 'crm.pipelineShort' | t }} {{ barber.expectedRevenue | currency: 'USD':'symbol':'1.0-0' }}</em>
             </div>
           </li>
         </ul>
@@ -68,20 +68,21 @@
 
       <section class="crm-panel">
         <header>
-          <h2>{{ 'crm.byMonth' | t }}</h2>
-          <p>{{ 'crm.byMonthHint' | t }}</p>
+          <h2>{{ 'crm.byMonthMoney' | t }}</h2>
+          <p>{{ 'crm.byMonthMoneyHint' | t }}</p>
         </header>
         <div class="crm-month-chart">
           <div class="crm-month-col" *ngFor="let month of byMonth; let i = index">
             <div class="crm-month-col-track">
               <div
                 class="crm-month-col-fill"
-                [style.height]="barWidth(month.count, maxMonthCount)"
+                [style.height]="barWidth(month.revenue, maxMonthRevenue)"
                 [style.animationDelay]="i * 70 + 'ms'"
               ></div>
             </div>
-            <strong>{{ month.count }}</strong>
+            <strong>{{ month.revenue | currency: 'USD':'symbol':'1.0-0' }}</strong>
             <span>{{ monthLabel(month) }}</span>
+            <em>{{ month.count }} {{ 'crm.bookings' | t }}</em>
           </div>
         </div>
       </section>
@@ -95,17 +96,21 @@
 
       <p class="crm-empty" *ngIf="!recent.length">{{ 'crm.noBookings' | t }}</p>
 
-      <div class="crm-table" *ngIf="recent.length">
+      <div class="crm-table crm-table-money" *ngIf="recent.length">
         <div class="crm-table-head">
           <span>{{ 'crm.colWhen' | t }}</span>
+          <span>{{ 'crm.colClient' | t }}</span>
           <span>{{ 'crm.colBarber' | t }}</span>
           <span>{{ 'crm.colService' | t }}</span>
+          <span>{{ 'crm.colAmount' | t }}</span>
           <span>{{ 'crm.colStatus' | t }}</span>
         </div>
         <div class="crm-table-row" *ngFor="let row of recent">
           <span>{{ row.time | date: 'dd.MM.yyyy HH:mm' }}</span>
+          <span>{{ row.clientName || '—' }}</span>
           <span>{{ row.barberName }}</span>
           <span>{{ row.haircutName || '—' }}</span>
+          <span class="crm-money">{{ (row.price || 0) | currency: 'USD':'symbol':'1.0-0' }}</span>
           <span [class.up]="row.isUpcoming" [class.done]="!row.isUpcoming">
             {{ row.isUpcoming ? ('crm.statusUpcoming' | t) : ('crm.statusDone' | t) }}
           </span>
