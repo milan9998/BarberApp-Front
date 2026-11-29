@@ -12,6 +12,12 @@
   min-height: 72px;
 }
 
+.topbar > .brand,
+.topbar-actions,
+.desktop-nav {
+  grid-row: 1;
+}
+
 .brand {
   position: relative;
   display: block;
