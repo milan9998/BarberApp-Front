@@ -65,7 +65,7 @@ const SHOP_HERO_INDEX: Record<string, number> = {
   'Truefitt & Hill': 0,
   'Schorem Barbier': 1,
   'Pall Mall Barbers': 2,
-  'Blind Barber': 3,
+  'Northline Barber Studio': 3,
   'Ruffians Shoreditch': 4,
   'Murdock London': 5,
   'Fellow Barber': 6,
@@ -205,8 +205,8 @@ export const SHOP_PROFILES: Record<string, ShopProfile> = {
     atmosphere:
       'Sharp interiors, confident service rhythm, and a booking culture built around reliability.'
   }),
-  'Blind Barber': profile({
-    gallerySeed: 'Blind Barber',
+  'Northline Barber Studio': profile({
+    gallerySeed: 'Northline Barber Studio',
     location: 'New York, United States',
     address: 'East Village & multiple NYC rooms',
     tag: 'Lifestyle grooming',
@@ -217,7 +217,7 @@ export const SHOP_PROFILES: Record<string, ShopProfile> = {
     shortDescription:
       'A modern grooming destination blending barbershop culture, nightlife energy, and polished hospitality.',
     story:
-      'Blind Barber popularized the idea that a barbershop can be a cultural room — not only a service counter. Cuts are contemporary and wearable, while the brand story leans into nightlife, music, and social energy without sacrificing technical quality.',
+      'Northline Barber Studio combines barbering with music and hospitality. Cuts are contemporary and wearable, while the brand story leans into nightlife, music, and social energy without sacrificing technical quality.',
     atmosphere:
       'Moody lighting, social buzz, and a finish that works from daytime meetings to late evenings.'
   }),

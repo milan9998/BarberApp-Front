@@ -62,10 +62,11 @@ export class AuthService {
         return this.http.get<any[]>(`${this.authUrl}/get-owners`)
     }
 
-    logout(): void {
-        //localStorage.removeItem(this.roleKey);
-        localStorage.clear();
-        this.loggedIn.next(false)
+    logout(): Observable<void> {
+        return this.http.post<void>(`${this.authUrl}/logout`, null).pipe(tap(() => {
+            localStorage.clear();
+            this.loggedIn.next(false);
+        }));
     }
 
     getRole(): string | null {

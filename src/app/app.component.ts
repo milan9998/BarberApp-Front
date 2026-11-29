@@ -81,8 +81,7 @@ export class AppComponent implements OnInit {
   }
 
   logout(): void {
-    this.authService.logout();
-    this.router.navigate(['/home']);
+    this.authService.logout().subscribe(() => this.router.navigate(['/home']));
   }
 
   @HostListener('window:resize')
